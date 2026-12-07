@@ -1,0 +1,84 @@
+# Underhold 1.2.0 — Paper 1.21.1 — https://github.com/AntikytheraMech/underhold
+# Applies to NATURAL spawns of hostile mobs (phantoms excepted) and to zombie sieges (switchable).
+# Patrols, raids, spawners, trial spawners, reinforcements, conversions, eggs, commands: untouched.
+
+# Paper world names the filter applies to. Overworld only.
+# Add other worlds explicitly; Nether and End have no surface in this sense.
+worlds:
+  - world
+
+# Blocks that do NOT count as cover above a spawn position (tree canopy).
+# A spawn is "sky-exposed" if only air, non-solid blocks and these blocks lie between it and the terrain top.
+# Entries: block ID ("minecraft:snow"), ID with * wildcard ("minecraft:*_mushroom_block") or block tag ("#minecraft:leaves").
+canopy-blocks:
+  - "#minecraft:logs"
+  - "#minecraft:leaves"
+  - minecraft:mushroom_stem
+  - minecraft:red_mushroom_block
+  - minecraft:brown_mushroom_block
+  - minecraft:mangrove_roots
+  - minecraft:bee_nest
+  - minecraft:cocoa
+  - minecraft:bamboo
+  - minecraft:snow
+
+# Transparent blocks (same entry syntax). Default: glass, stained and tinted glass, all glass panes.
+# Optional additions: minecraft:iron_bars, minecraft:ice, minecraft:barrier
+transparent-blocks:
+  - "#minecraft:impermeable"
+  - "minecraft:*glass_pane"
+
+# false: transparent blocks don't count as cover (glass roofs = surface, no natural hostile spawns below)
+transparent-blocks-count-as-cover: false
+
+# Water/lava above a spawn position counts as cover.
+# false (default): open water is surface; drowned spawn only in underwater caves and under overhangs.
+# true: drowned keep spawning in rivers and oceans.
+fluids-count-as-cover: false
+
+# Structure patterns: exact ID ("ns:path") or with * wildcards anywhere ("somepack:*", "*:village_*", "ns:*tavern*").
+# Village patterns are checked first: a structure matching both lists is treated as a village.
+# Structures in neither list follow the normal surface rule.
+# EVERY structure with monster spawn_overrides (outposts, witch huts, ...) must be listed here,
+# otherwise its special mobs (e.g. pillagers) are blocked on open ground.
+# "underhold list" writes the classification of all loaded structures to plugins/Underhold/structures.txt;
+# "/underhold check" shows the ones at your position. tools/scan-structures.py lists the spawn_overrides.
+
+# Structures that stay dangerous: natural spawns inside their bounding box are not filtered.
+dangerous-structures:
+  - minecraft:pillager_outpost
+  - minecraft:swamp_hut
+  - minecraft:desert_pyramid
+  - minecraft:jungle_pyramid
+  - minecraft:mansion
+  - minecraft:igloo
+  # Guardians are spawn_overrides; the water around a monument is open sky when fluids are not cover
+  - minecraft:monument
+  # Stronghold Overhaul (Dungeons and Taverns) adds monster overrides; underground anyway
+  - minecraft:stronghold
+  # Preset for Towns and Towers (harmless if not installed): outposts, incl. exclusives/
+  - "towns_and_towers:*pillager_outpost_*"
+  # Preset for Dungeons and Taverns (harmless if not installed): all structures;
+  # its villages and taverns are matched as villages first
+  - "nova_structures:*"
+
+# Village structures: no hostile spawns while at least one living villager is inside;
+# zombie villages and depopulated villages count as dangerous.
+village-structures:
+  - "minecraft:village_*"
+  # Preset for Towns and Towers: villages, incl. exclusives/ and village_ocean (villager fleet)
+  - "towns_and_towers:*village_*"
+  # Preset for Dungeons and Taverns settlements; without villagers they count as dangerous automatically
+  - "nova_structures:village_*"
+  - "nova_structures:*tavern*"
+
+# How long a village's friendly/zombie verdict is cached
+village-cache-seconds: 10
+
+# Zombie sieges (vanilla village event at midnight; no gamerule of its own) in the worlds above.
+# true (default): siege zombies don't spawn. false: vanilla sieges.
+# Raids, patrols and phantoms have gamerules (disableRaids, doPatrolSpawning, doInsomnia) and aren't handled here.
+block-village-sieges: true
+
+# Log every decision for natural hostile spawns and blocked siege zombies (testing only; noisy)
+debug: false

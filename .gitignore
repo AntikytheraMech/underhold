@@ -1,0 +1,27 @@
+# build outputs
+build/
+.gradle/
+out/
+dist/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+__pycache__/
+*.pyc
+node_modules/
+# runtime state, logs, worlds
+logs/
+world/
+world_*/
+*.log
+*.pid
+*.exit
+# secrets
+.rcon
+*.pem
+*.key
+.env
+# backups
+*.bak*
+*.pre-*
+dev/.logs/

@@ -1,0 +1,17 @@
+name: Underhold
+version: 1.2.0
+main: io.github.antikytheramech.underhold.UnderholdPlugin
+api-version: '1.21'
+author: AntikytheraMech
+website: https://github.com/AntikytheraMech/underhold
+description: Hostile mobs spawn underground and in dangerous structures, not on the open surface. Friendly villages stay safe.
+commands:
+  underhold:
+    description: Underhold admin (check | list [filter] | reload)
+    usage: /<command> <check|list [filter]|reload>
+    aliases: [uh]
+    permission: underhold.admin
+permissions:
+  underhold.admin:
+    description: Use /underhold check, list and reload
+    default: op
